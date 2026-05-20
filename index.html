@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vidrios y Aluminios La Piedad</title>
+    <meta name="description" content="Sitio web con cotizador en tiempo real para Vidrios y Aluminios La Piedad.">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <span class="brand-mark">VA</span>
+        <span>
+          <strong data-bind="businessName">Vidrios y Aluminios La Piedad</strong>
+          <small>Fabricacion e instalacion a medida</small>
+        </span>
+      </a>
+      <button class="icon-button menu-toggle" type="button" aria-label="Abrir menu" data-action="toggle-menu">
+        <i data-lucide="menu"></i>
+      </button>
+      <nav class="main-nav" data-nav>
+        <a href="#productos">Productos</a>
+        <a href="#cotizador">Cotizador</a>
+        <a href="#catalogo">Catalogo</a>
+        <a href="#ubicacion">Ubicacion</a>
+        <a href="#chat">FAQ</a>
+        <a href="#admin" class="nav-admin">Editar sitio</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="inicio" class="hero">
+        <div class="hero-media" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="eyebrow">Vidrio templado, aluminio residencial y comercial</p>
+          <h1 data-bind="businessName">Vidrios y Aluminios La Piedad</h1>
+          <p data-bind="heroText">Soluciones a medida para puertas, ventanas, canceles, barandales y fachadas con instalacion profesional.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#cotizador"><i data-lucide="calculator"></i> Cotizar ahora</a>
+            <a class="button ghost" href="#catalogo"><i data-lucide="images"></i> Ver catalogo</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-info" aria-label="Informacion rapida">
+        <article>
+          <strong>Medicion</strong>
+          <span>Levantamiento de medidas y asesoria tecnica.</span>
+        </article>
+        <article>
+          <strong>Instalacion</strong>
+          <span>Trabajo limpio, seguro y con garantia.</span>
+        </article>
+        <article>
+          <strong>Seguimiento</strong>
+          <span>Cotizaciones y clientes guardados para control del negocio.</span>
+        </article>
+      </section>
+
+      <section id="productos" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Lineas de trabajo</p>
+          <h2>Productos principales</h2>
+        </div>
+        <div class="product-grid" data-products></div>
+      </section>
+
+      <section id="producto-detalle" class="section product-detail" hidden>
+        <button class="button ghost compact" type="button" data-action="back-products"><i data-lucide="arrow-left"></i> Volver</button>
+        <div class="detail-layout">
+          <img data-detail-image alt="">
+          <div>
+            <p class="eyebrow" data-detail-category></p>
+            <h2 data-detail-title></h2>
+            <p data-detail-description></p>
+            <ul class="feature-list" data-detail-features></ul>
+            <a class="button primary" href="#cotizador"><i data-lucide="calculator"></i> Cotizar este producto</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="cotizador" class="section quote-section">
+        <div class="section-heading">
+          <p class="eyebrow">Precio estimado al momento</p>
+          <h2>Cotizador de puertas y ventanas</h2>
+        </div>
+        <div class="quote-layout">
+          <form class="quote-form" data-quote-form>
+            <fieldset>
+              <legend>Producto</legend>
+              <label>Tipo de pieza
+                <select name="productType">
+                  <option value="ventana">Ventana</option>
+                  <option value="puerta">Puerta</option>
+                  <option value="cancel">Cancel</option>
+                  <option value="fachada">Fachada</option>
+                </select>
+              </label>
+              <label>Aluminio
+                <select name="aluminumType"></select>
+              </label>
+              <label>Vidrio
+                <select name="glassType"></select>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Dimensiones</legend>
+              <label>Alto (cm)
+                <input name="height" type="number" min="20" step="1" value="120" required>
+              </label>
+              <label>Ancho (cm)
+                <input name="width" type="number" min="20" step="1" value="100" required>
+              </label>
+              <label>Grosor del marco (pulgadas)
+                <input name="frameThickness" type="number" min="1" max="4" step="0.5" value="2" required>
+              </label>
+              <label>Grosor del vidrio
+                <select name="glassThickness"></select>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Accesorios</legend>
+              <label>Manija
+                <select name="handleType"></select>
+              </label>
+              <label>Chapa
+                <select name="lockType"></select>
+              </label>
+              <label class="checkbox-row">
+                <input name="mosquitero" type="checkbox">
+                Mosquitero
+              </label>
+              <label class="checkbox-row">
+                <input name="instalacion" type="checkbox" checked>
+                Instalacion incluida
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Datos del cliente</legend>
+              <label>Nombre
+                <input name="customerName" type="text" placeholder="Nombre completo" required>
+              </label>
+              <label>Telefono
+                <input name="phone" type="tel" placeholder="Numero de contacto" required>
+              </label>
+              <label>Correo
+                <input name="email" type="email" placeholder="correo@ejemplo.com" required>
+              </label>
+              <label>Comentarios
+                <textarea name="notes" rows="3" placeholder="Color, ubicacion, fecha tentativa..."></textarea>
+              </label>
+            </fieldset>
+
+            <div class="form-actions">
+              <button class="button primary" type="submit"><i data-lucide="send"></i> Guardar y enviar</button>
+              <button class="button ghost" type="button" data-action="copy-quote"><i data-lucide="copy"></i> Copiar cotizacion</button>
+            </div>
+          </form>
+
+          <aside class="quote-summary" aria-live="polite">
+            <span class="summary-label">Total estimado</span>
+            <strong data-quote-total>$0.00 MXN</strong>
+            <dl data-quote-breakdown></dl>
+            <p class="fine-print">El precio es estimado y puede ajustarse tras revisar medidas reales, condiciones de instalacion y disponibilidad de materiales.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="catalogo" class="section catalog-section">
+        <div class="section-heading">
+          <p class="eyebrow">Galeria general</p>
+          <h2>Catalogo de trabajos</h2>
+        </div>
+        <div class="catalog-toolbar">
+          <button class="chip active" type="button" data-filter="todos">Todos</button>
+          <button class="chip" type="button" data-filter="ventanas">Ventanas</button>
+          <button class="chip" type="button" data-filter="puertas">Puertas</button>
+          <button class="chip" type="button" data-filter="canceles">Canceles</button>
+          <button class="chip" type="button" data-filter="fachadas">Fachadas</button>
+        </div>
+        <div class="catalog-grid" data-catalog></div>
+      </section>
+
+      <section id="ubicacion" class="section location-section">
+        <div class="section-heading">
+          <p class="eyebrow">Visitanos</p>
+          <h2>Direccion y mapa</h2>
+        </div>
+        <div class="location-layout">
+          <div class="location-copy">
+            <h3 data-bind="businessName">Vidrios y Aluminios La Piedad</h3>
+            <p data-bind="address">La Piedad, Michoacan, Mexico</p>
+            <p data-bind="hours">Lunes a sabado de 9:00 a 18:00</p>
+            <a class="button ghost" data-map-link target="_blank" rel="noreferrer"><i data-lucide="map-pin"></i> Abrir en Google Maps</a>
+          </div>
+          <div class="map-frame" data-map-container></div>
+        </div>
+      </section>
+
+      <section id="chat" class="section chat-section">
+        <div class="section-heading">
+          <p class="eyebrow">Atencion inmediata</p>
+          <h2>Chat de preguntas frecuentes</h2>
+        </div>
+        <div class="chat-layout">
+          <div class="chat-panel">
+            <div class="chat-log" data-chat-log></div>
+            <form class="chat-input" data-chat-form>
+              <input name="question" type="text" placeholder="Pregunta sobre anticipos, garantia, tiempos..." autocomplete="off">
+              <button class="icon-button" type="submit" aria-label="Enviar pregunta"><i data-lucide="send"></i></button>
+            </form>
+          </div>
+          <div class="faq-list" data-faq-list></div>
+        </div>
+      </section>
+
+      <section id="admin" class="section admin-section">
+        <div class="section-heading">
+          <p class="eyebrow">Panel local</p>
+          <h2>Editar contenido del sitio</h2>
+        </div>
+        <div class="admin-layout">
+          <form class="admin-form" data-admin-form>
+            <fieldset>
+              <legend>Datos del negocio</legend>
+              <label>Nombre del negocio
+                <input name="businessName" type="text">
+              </label>
+              <label>Correo del negocio
+                <input name="businessEmail" type="email">
+              </label>
+              <label>Telefono del negocio
+                <input name="businessPhone" type="tel">
+              </label>
+              <label>Direccion fisica
+                <textarea name="address" rows="3"></textarea>
+              </label>
+              <label>Horario
+                <input name="hours" type="text">
+              </label>
+              <label>Texto principal
+                <textarea name="heroText" rows="3"></textarea>
+              </label>
+              <label>URL embed de Google Maps
+                <textarea name="mapEmbed" rows="3" placeholder="Pega aqui el src del iframe de Google Maps"></textarea>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Correo automatico opcional</legend>
+              <label>EmailJS public key
+                <input name="emailPublicKey" type="text">
+              </label>
+              <label>EmailJS service ID
+                <input name="emailServiceId" type="text">
+              </label>
+              <label>EmailJS template ID
+                <input name="emailTemplateId" type="text">
+              </label>
+              <p class="fine-print">Si estos campos estan vacios, el boton de cotizacion abre un correo prellenado con la informacion.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>Agregar imagen al catalogo</legend>
+              <label>Titulo
+                <input name="imageTitle" type="text" placeholder="Ej. Ventana corrediza residencial">
+              </label>
+              <label>Categoria
+                <select name="imageCategory">
+                  <option value="ventanas">Ventanas</option>
+                  <option value="puertas">Puertas</option>
+                  <option value="canceles">Canceles</option>
+                  <option value="fachadas">Fachadas</option>
+                </select>
+              </label>
+              <label>Archivo de imagen
+                <input name="imageFile" type="file" accept="image/*">
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Actualizar imagen de producto</legend>
+              <label>Tipo de producto
+                <select name="productImageTarget" data-admin-product-select></select>
+              </label>
+              <label>Nueva imagen principal
+                <input name="productImageFile" type="file" accept="image/*">
+              </label>
+            </fieldset>
+
+            <div class="form-actions">
+              <button class="button primary" type="submit"><i data-lucide="save"></i> Guardar cambios</button>
+              <button class="button ghost" type="button" data-action="reset-content"><i data-lucide="rotate-ccw"></i> Restaurar demo</button>
+            </div>
+          </form>
+
+          <aside class="admin-side">
+            <h3>Clientes guardados</h3>
+            <div class="client-list" data-client-list></div>
+            <button class="button ghost full" type="button" data-action="export-clients"><i data-lucide="download"></i> Exportar CSV</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span data-bind="businessName">Vidrios y Aluminios La Piedad</span>
+      <a href="#admin">Editar direccion, mapa e imagenes</a>
+    </footer>
+  </body>
+</html>
