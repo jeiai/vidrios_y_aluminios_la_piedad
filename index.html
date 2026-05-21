@@ -28,7 +28,6 @@
         <a href="#catalogo">Catalogo</a>
         <a href="#ubicacion">Ubicacion</a>
         <a href="#chat">FAQ</a>
-        <a href="#admin" class="nav-admin">Editar sitio</a>
       </nav>
     </header>
 
@@ -221,10 +220,25 @@
         </div>
       </section>
 
-      <section id="admin" class="section admin-section">
+      <section id="admin-login" class="section admin-login-section" hidden>
+        <div class="section-heading">
+          <p class="eyebrow">Acceso privado</p>
+          <h2>Administrador</h2>
+        </div>
+        <form class="admin-login-form" data-admin-login-form>
+          <label>Contrasena de administrador
+            <input name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="button primary" type="submit"><i data-lucide="lock"></i> Entrar</button>
+          <p class="fine-print">Esta proteccion oculta el panel en el sitio publico. Para seguridad real se necesita autenticacion con backend.</p>
+        </form>
+      </section>
+
+      <section id="admin" class="section admin-section" hidden>
         <div class="section-heading">
           <p class="eyebrow">Panel local</p>
           <h2>Editar contenido del sitio</h2>
+          <button class="button ghost compact" type="button" data-action="admin-logout"><i data-lucide="log-out"></i> Cerrar sesion</button>
         </div>
         <div class="admin-layout">
           <form class="admin-form" data-admin-form>
@@ -312,7 +326,7 @@
 
     <footer class="site-footer">
       <span data-bind="businessName">Vidrios y Aluminios La Piedad</span>
-      <a href="#admin">Editar direccion, mapa e imagenes</a>
+      <span>Fabricacion e instalacion a medida</span>
     </footer>
   </body>
 </html>

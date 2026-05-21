@@ -17,6 +17,24 @@ Abre `index.html` en el navegador. No requiere instalacion ni servidor local.
 - Panel `Editar sitio` para cambiar nombre, correo, direccion, horario, texto principal, mapa, imagenes de catalogo e imagenes principales de productos.
 - Chat local con base de conocimiento de preguntas frecuentes y terminos normales de servicio.
 
+## Acceso administrador
+
+El panel de edicion ya no aparece para visitantes. Para entrar, abre:
+
+```text
+https://tu-sitio.onrender.com/#admin-login
+```
+
+Contrasena inicial:
+
+```text
+LaPiedadAdmin2026!
+```
+
+Puedes cambiarla en `app.js`, en la constante `ADMIN_PASSWORD`.
+
+Nota: esta proteccion oculta el panel visualmente en un sitio estatico. Como el codigo esta publicado en GitHub, no es seguridad real. Para seguridad real necesitas backend, base de datos y autenticacion.
+
 ## Correos
 
 El navegador no puede enviar correos reales por si solo desde un sitio estatico. Por eso el sitio tiene dos caminos:

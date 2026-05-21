@@ -1,5 +1,7 @@
 const STORAGE_KEY = "va-la-piedad-site";
 const CLIENTS_KEY = "va-la-piedad-clients";
+const ADMIN_AUTH_KEY = "va-la-piedad-admin-auth";
+const ADMIN_PASSWORD = "LaPiedadAdmin2026!";
 
 const DEFAULT_STATE = {
   businessName: "Vidrios y Aluminios La Piedad",
@@ -162,6 +164,7 @@ function init() {
   bindQuoteForm();
   renderFaqs();
   initChat();
+  bindAdminLogin();
   bindAdmin();
   bindNavigation();
   renderClients();
@@ -191,6 +194,12 @@ function bindNavigation() {
     saveState();
     renderAll();
     toast("Contenido restaurado.");
+  });
+  document.querySelector("[data-action='admin-logout']").addEventListener("click", () => {
+    sessionStorage.removeItem(ADMIN_AUTH_KEY);
+    location.hash = "#inicio";
+    handleHashRoute();
+    toast("Sesion de administrador cerrada.");
   });
   document.querySelector("[data-action='export-clients']").addEventListener("click", exportClients);
   document.querySelectorAll(".chip").forEach((button) => {
@@ -505,6 +514,45 @@ function addMessage(text, type) {
   log.scrollTop = log.scrollHeight;
 }
 
+function bindAdminLogin() {
+  document.querySelector("[data-admin-login-form]").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const password = event.currentTarget.elements.password.value;
+    if (password !== ADMIN_PASSWORD) {
+      toast("Contrasena incorrecta.");
+      return;
+    }
+    sessionStorage.setItem(ADMIN_AUTH_KEY, "true");
+    event.currentTarget.reset();
+    location.hash = "#admin";
+    handleHashRoute();
+    toast("Acceso de administrador concedido.");
+  });
+}
+
+function isAdminAuthenticated() {
+  return sessionStorage.getItem(ADMIN_AUTH_KEY) === "true";
+}
+
+function showAdminLogin() {
+  document.querySelector("#admin-login").hidden = false;
+  document.querySelector("#admin").hidden = true;
+  document.querySelector("#producto-detalle").hidden = true;
+  document.querySelector("#admin-login").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function showAdminPanel() {
+  document.querySelector("#admin-login").hidden = true;
+  document.querySelector("#admin").hidden = false;
+  document.querySelector("#producto-detalle").hidden = true;
+  document.querySelector("#admin").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function hideAdminAreas() {
+  document.querySelector("#admin-login").hidden = true;
+  document.querySelector("#admin").hidden = true;
+}
+
 function bindAdmin() {
   bindAdminValues();
   document.querySelector("[data-admin-form]").addEventListener("submit", async (event) => {
@@ -605,9 +653,17 @@ function handleHashRoute() {
   const detail = document.querySelector("#producto-detalle");
   const hash = decodeURIComponent(location.hash || "#inicio");
   if (hash.startsWith("#producto/")) {
+    hideAdminAreas();
     showProduct(hash.split("/")[1]);
+  } else if (hash === "#admin" || hash === "#admin-login") {
+    if (isAdminAuthenticated()) {
+      showAdminPanel();
+    } else {
+      showAdminLogin();
+    }
   } else {
     detail.hidden = true;
+    hideAdminAreas();
   }
   document.querySelector("[data-nav]").classList.remove("open");
 }
